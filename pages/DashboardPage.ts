@@ -38,7 +38,7 @@ export class DashboardPage {
         this.companyLogo = page.getByRole('link', { name: 'client brand banner' });
         this.upgradeBtn = page.getByRole('link', { name: 'Upgrade' });
         this.helpBtn = page.locator('button.oxd-icon-button[title="Help"]');
-        this.dashboardHeader = page.getByText('Dashboard', {exact: true});
+        this.dashboardHeader = page.getByRole('heading', { name: 'Dashboard' });
         this.timeAtWorkWidget = page.getByText('Time at Work', { exact: true});
         this.punchInBtn = page.locator('.orangehrm-attendance-card-action');
         this.myActionsWidget = page.getByText('My Actions', {exact: true});
@@ -46,7 +46,7 @@ export class DashboardPage {
         this.buzzLatestPostsWidget = page.getByText('Buzz Latest Posts', {exact: true});
         this.employeesOnLeaveTodayWidget = page.getByText('Employees on Leave Today', {exact: true});
         this.gearIcon = page.locator('.oxd-icon.bi-gear-fill.orangehrm-leave-card-icon');
-        this.employeesOnLeaveTodayModalHeader = page.getByText('Employees on Leave Today');
+        this.employeesOnLeaveTodayModalHeader = page.getByRole('dialog').getByText('Employees on Leave Today');
         this.subunitEmployeeDistributionWidget = page.getByText('Employee Distribution by Sub Unit', {exact: true});
         this.locationEmployeeDistributionWidget = page.getByText('Employee Distribution by Location', {exact: true});
         this.companyWebsiteLink = page.getByRole('link', { name: 'OrangeHRM, Inc' });
