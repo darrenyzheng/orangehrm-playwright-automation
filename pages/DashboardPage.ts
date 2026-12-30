@@ -1,14 +1,13 @@
 
 import { Page, Locator } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class DashboardPage {
-    readonly page: Page;
+export class DashboardPage extends BasePage {
     readonly companyLogo: Locator;
     readonly upgradeBtn: Locator;
     readonly helpBtn: Locator;
     readonly dashboardHeader: Locator;
     readonly timeAtWorkWidget: Locator;
-    readonly punchInBtn: Locator;
     readonly myActionsWidget: Locator;
     readonly quickLaunchWidget: Locator;
     readonly buzzLatestPostsWidget: Locator;
@@ -34,13 +33,12 @@ export class DashboardPage {
 
 
     constructor(page: Page) {
-        this.page = page;
+        super(page);
         this.companyLogo = page.getByRole('link', { name: 'client brand banner' });
         this.upgradeBtn = page.getByRole('link', { name: 'Upgrade' });
         this.helpBtn = page.locator('button.oxd-icon-button[title="Help"]');
         this.dashboardHeader = page.getByRole('heading', { name: 'Dashboard' });
         this.timeAtWorkWidget = page.getByText('Time at Work', { exact: true});
-        this.punchInBtn = page.locator('.orangehrm-attendance-card-action');
         this.myActionsWidget = page.getByText('My Actions', {exact: true});
         this.quickLaunchWidget = page.getByText('Quick Launch', {exact: true});
         this.buzzLatestPostsWidget = page.getByText('Buzz Latest Posts', {exact: true});
@@ -63,21 +61,17 @@ export class DashboardPage {
         this.applyLeaveBtn = page.getByRole('button', { name: 'Apply Leave'});
         this.myLeaveBtn = page.getByRole('button', { name: 'My Leave'});
         this.myTimeSheetBtn = page.getByRole('button', { name: 'My Timesheet'});
-
-
     }
 
     getCompanyWebsite(): string {
         return this.getEnvVariable('COMPANY_WEBSITE');
     }
 
-    private getEnvVariable(name: string): string {
-        const value = process.env[name];
 
-        if (!value) {
-            throw new Error(`Missing environmental variable ${name}`);
-        }
-
-        return value;
+    async goto(): Promise<void> {
+        await this.page.goto('/web/index.php/dashboard/index', {
+            waitUntil: 'domcontentloaded'
+        });
+        await this.waitForLoad();
     }
 }
